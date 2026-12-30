@@ -54,26 +54,15 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)"};
 async function wikiThumbnail(title,kind='artist'){
  const article=wikiTitleAliases[title]||title;
- // Get the exact Wikipedia article's Wikidata item, then its P18 portrait.
- // P18 is a person-linked image, unlike a broad keyword image search.
+ // Use only the lead image returned by the exact matching Wikipedia article.
+ // Avoid Wikidata P18: it can point to unrelated artwork or non-portrait files.
  try{
-  const api='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops|pageimages&ppprop=wikibase_item&piprop=thumbnail&pithumbsize=1600&redirects=1&origin=*&titles='+encodeURIComponent(article);
+  const api='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageimages&piprop=thumbnail&pithumbsize=1600&redirects=1&origin=*&titles='+encodeURIComponent(article);
   const response=await fetch(api,{headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('Wikipedia lookup failed');
   const data=await response.json();
-  const page=(data.query?.pages||[]).find(p=>p.pageprops?.wikibase_item);
-  const qid=page?.pageprops?.wikibase_item;
-  if(qid){
-   const entityResponse=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids='+encodeURIComponent(qid)+'&props=claims&origin=*');
-   if(entityResponse.ok){
-    const entityData=await entityResponse.json();
-    const file=entityData.entities?.[qid]?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-    if(file)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1800';
-   }
-  }
-  // Safe fallback: thumbnail from that exact person's own article only.
-  const pageWithThumb=(data.query?.pages||[]).find(p=>p.thumbnail?.source);
-  if(pageWithThumb?.thumbnail?.source)return pageWithThumb.thumbnail.source;
+  const page=(data.query?.pages||[]).find(p=>p.thumbnail?.source);
+  if(page?.thumbnail?.source)return page.thumbnail.source;
  }catch(e){}
  try{
   const response=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(article.replaceAll(' ','_')));
