@@ -49,9 +49,20 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 </main><footer><span>© 2026 HUANG YOU-HSUAN</span><span>ONLY WHAT I’M INTO.</span></footer></div>
 <script>
 
-async function wikiThumbnail(title){
- const api='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageimages&piprop=thumbnail|name&pithumbsize=1200&pilicense=any&redirects=1&origin=*&titles='+encodeURIComponent(title);
+async function wikiThumbnail(title,kind='artist'){
+ const scene=kind==='nba'?'basketball game action Chicago Bulls NBA':kind==='artist'?'live performance concert award ceremony red carpet':'basketball arena game';
+ const commonsQuery=title+' '+scene;
  try{
+  const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch='+encodeURIComponent(commonsQuery)+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=1200&origin=*';
+  const response=await fetch(api,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Commons search unavailable');
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{});
+  const page=pages.find(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);
+  if(page)return page.imageinfo[0].thumburl||page.imageinfo[0].url;
+ }catch(e){}
+ try{
+  const api='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageimages&piprop=thumbnail|name&pithumbsize=1200&pilicense=any&redirects=1&origin=*&titles='+encodeURIComponent(title);
   const response=await fetch(api,{headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('Wikipedia image API unavailable');
   const data=await response.json();
@@ -66,11 +77,11 @@ async function wikiThumbnail(title){
   return data.thumbnail?.source||null;
  }catch(e){return null}
 }
-function setWikiImage(img,title,fallback){
+function setWikiImage(img,title,fallback,kind='artist'){
  img.style.opacity='0';
  img.addEventListener('load',()=>{img.style.opacity='1';if(fallback)fallback.style.display='none'},{once:true});
  img.addEventListener('error',()=>{img.style.opacity='0';if(fallback)fallback.style.display='grid'},{once:true});
- wikiThumbnail(title).then(src=>{if(src)img.src=src;else if(fallback)fallback.style.display='grid'});
+ wikiThumbnail(title,kind).then(src=>{if(src)img.src=src;else if(fallback)fallback.style.display='grid'});
 }
 
 const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');btn.addEventListener('click',()=>{const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'CLOSE ×':'MENU ☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='MENU ☰'}));
@@ -109,7 +120,7 @@ addNbaCard('Ja Morant',true);showNbaPlayers(5);moreNba.addEventListener('click',
 
 document.querySelectorAll('img[data-wiki-title]').forEach(img=>{
  const fallback=document.createElement('div');fallback.className='image-fallback';fallback.textContent=img.dataset.wikiTitle.toUpperCase();img.parentElement.insertBefore(fallback,img);
- setWikiImage(img,img.dataset.wikiTitle,fallback);
+ setWikiImage(img,img.dataset.wikiTitle,fallback,/Jordan|LeBron|Kobe|Basketball/i.test(img.dataset.wikiTitle)?'nba':'artist');
 });
 
 const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];if('IntersectionObserver'in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>spy.observe(s))}
