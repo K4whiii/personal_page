@@ -84,7 +84,7 @@ const artistGrid=document.getElementById('artistGrid'),artistCount=document.getE
 let artistPool=[...new Set(rapperNames.map(n=>n.trim()))].sort(()=>Math.random()-.5),shownArtists=0;
 function addArtistCard(name){
  const card=document.createElement('a');card.className='artist-card';card.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));card.target='_blank';card.rel='noopener noreferrer';
- const fallback=document.createElement('div');fallback.className='artist-fallback';fallback.textContent=name.split(/\\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+ const fallback=document.createElement('div');fallback.className='artist-fallback';fallback.textContent=name.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
  const img=document.createElement('img');img.loading='lazy';img.alt=name;img.style.opacity='0';img.addEventListener('load',()=>{img.style.opacity='1';fallback.style.display='none'});img.addEventListener('error',()=>{img.remove()});
  const label=document.createElement('span');label.textContent=name.toUpperCase();card.append(fallback,img,label);artistGrid.append(card);
  setWikiImage(img,name,fallback);
@@ -99,12 +99,12 @@ const uniqueNba=[...new Set(nbaPlayerNames)].filter(n=>n!=='Ja Morant');
 const nbaPool=uniqueNba.sort(()=>Math.random()-.5);let shownNba=0;
 function addNbaCard(name,favorite=false){
  const card=document.createElement('a');card.className='nba-player-card'+(favorite?' favorite':'');card.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));card.target='_blank';card.rel='noopener noreferrer';
- const fallback=document.createElement('div');fallback.className='artist-fallback';fallback.textContent=name.split(/\\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+ const fallback=document.createElement('div');fallback.className='artist-fallback';fallback.textContent=name.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
  const img=document.createElement('img');img.loading='lazy';img.alt=name;img.style.opacity='0';img.addEventListener('load',()=>{img.style.opacity='1';fallback.style.display='none'});img.addEventListener('error',()=>img.remove());
  const label=document.createElement('span');label.textContent=name.toUpperCase();card.append(fallback,img,label);
  if(favorite){const tag=document.createElement('b');tag.className='favorite-tag';tag.textContent='★ MY FAVORITE';card.append(tag)}
  nbaGrid.append(card);
- setWikiImage(img,name,fallback);
+ setWikiImage(img,name,fallback,'nba');
 }
 function showNbaPlayers(amount){const next=nbaPool.splice(0,amount);next.forEach(n=>addNbaCard(n));shownNba+=next.length;nbaCount.textContent='SHOWING '+(shownNba+1)+' / 100';moreNba.hidden=nbaPool.length===0;allNba.hidden=nbaPool.length===0;if(!nbaPool.length)nbaCount.textContent='ALL '+(shownNba+1)+' PLAYERS SHOWN'}
 addNbaCard('Ja Morant',true);showNbaPlayers(5);moreNba.addEventListener('click',()=>showNbaPlayers(6));allNba.addEventListener('click',()=>showNbaPlayers(nbaPool.length));
