@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 </main><footer><span>© 2026 HUANG YOU-HSUAN</span><span>ONLY WHAT I’M INTO.</span></footer></div>
 <script>
 
-const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)"};
+const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)","KD":"Kevin Durant","SGA":"Shai Gilgeous-Alexander"};
 async function wikiThumbnail(title,kind='artist'){
  const article=wikiTitleAliases[title]||title;
  // Use only the lead image returned by the exact matching Wikipedia article.
@@ -81,9 +81,9 @@ function setWikiImage(img,title,fallback,kind='artist'){
 const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');btn.addEventListener('click',()=>{const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'CLOSE ×':'MENU ☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='MENU ☰'}));
 const els=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ob.unobserve(e.target)}}),{threshold:.12});els.forEach(el=>ob.observe(el))}else els.forEach(el=>el.classList.add('visible'));
 
-const rapperNames=['Nemzzz','Playboi Carti','Don Toliver','Drake','Kendrick Lamar','Ken Carson','Daniel Caesar','Giveon','Travis Scott','21 Savage','Future','Lil Baby','Gunna','Young Thug','Metro Boomin','The Weeknd','A$AP Rocky','Tyler, The Creator','J. Cole','JID','Baby Keem','Lil Uzi Vert','Yeat','Destroy Lonely','Lone','SoFaygo','Cochise','Lancey Foux','Central Cee','Dave','Stormzy','Headie One','Digga D','Unknown T','Fredo','Skepta','AJ Tracey','D-Block Europe','Clavish','Tion Wayne','Lil Durk','Chief Keef','Polo G','Roddy Ricch','Pop Smoke','King Von','NLE Choppa','Offset','Quavo','Takeoff','Migos','Big Sean','Eminem','50 Cent','Snoop Dogg','Dr. Dre','Ice Cube','Nas','Jay-Z','The Notorious B.I.G.','2Pac','Wu-Tang Clan','Method Man','A Boogie wit da Hoodie','Don Q','Meek Mill','Rick Ross','Kodak Black','Jack Harlow','Trippie Redd','Juice WRLD','XXXTentacion','Ski Mask the Slump God','Lil Tecca','iann dior','NAV','The Kid LAROI','Aminé','Anderson .Paak','Mac Miller','Joey Bada$','Vince Staples','Denzel Curry','Freddie Gibbs','ASAP Ferg','Pusha T','Kid Cudi','Chance the Rapper','Logic','Cordae','Russ','Bryson Tiller','PARTYNEXTDOOR','Brent Faiyaz','SZA','Frank Ocean','Steve Lacy','Isaiah Rashad','Schoolboy Q'];
+const rapperNames=['Nemzzz','Drake','Kendrick Lamar','Playboi Carti','Daniel Caesar','Don Toliver'];
 const artistGrid=document.getElementById('artistGrid'),artistCount=document.getElementById('artistCount'),moreArtists=document.getElementById('moreArtists'),allArtists=document.getElementById('allArtists');
-let artistPool=[...new Set(rapperNames.map(n=>n.trim()))].sort(()=>Math.random()-.5),shownArtists=0;
+let shownArtists=0;
 function addArtistCard(name){
  const card=document.createElement('a');card.className='artist-card';card.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));card.target='_blank';card.rel='noopener noreferrer';
  const fallback=document.createElement('div');fallback.className='artist-fallback';fallback.textContent=name.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
@@ -91,14 +91,12 @@ function addArtistCard(name){
  const label=document.createElement('span');label.textContent=name.toUpperCase();card.append(fallback,img,label);artistGrid.append(card);
  setWikiImage(img,name,fallback);
 }
-function showArtists(amount){const next=artistPool.splice(0,amount);next.forEach(addArtistCard);shownArtists+=next.length;artistCount.textContent='SHOWING '+shownArtists+' / 100';moreArtists.hidden=artistPool.length===0;allArtists.hidden=artistPool.length===0;if(!artistPool.length)artistCount.textContent='ALL '+shownArtists+' ARTISTS SHOWN';}
-showArtists(6);moreArtists.addEventListener('click',()=>showArtists(6));allArtists.addEventListener('click',()=>showArtists(artistPool.length));
+rapperNames.forEach(addArtistCard);shownArtists=rapperNames.length;artistCount.textContent='6 SELECTED ARTISTS';moreArtists.hidden=true;allArtists.hidden=true;
 
 
-const nbaPlayerNames=['Ja Morant','LeBron James','Stephen Curry','Kevin Durant','Giannis Antetokounmpo','Luka Doncic','Nikola Jokic','Shai Gilgeous-Alexander','Jayson Tatum','Anthony Edwards','Kyrie Irving','Devin Booker','Joel Embiid','Damian Lillard','Jimmy Butler','Kawhi Leonard','James Harden','Donovan Mitchell','Jaylen Brown','Tyrese Haliburton','Trae Young','Victor Wembanyama','Anthony Davis','Paul George','Jaime Jaquez Jr.','Zion Williamson','DeMar DeRozan','Klay Thompson','Draymond Green','Russell Westbrook','Chris Paul','Jamal Murray','Chet Holmgren','Paolo Banchero','Franz Wagner','Evan Mobley','Darius Garland','Tyrese Maxey','Bam Adebayo','Karl-Anthony Towns','Julius Randle','Jalen Brunson','Mikal Bridges','OG Anunoby','LaMelo Ball','Brandon Ingram','Zach LaVine','Deandre Ayton','Domantas Sabonis','DeAaron Fox','Derrick White','Jrue Holiday','Alperen Sengun','Scottie Barnes','RJ Barrett','Immanuel Quickley','Desmond Bane','Jaren Jackson Jr.','Marcus Smart','Khris Middleton','Brook Lopez','Myles Turner','Pascal Siakam','Andrew Wiggins','Jonathan Kuminga','Buddy Hield','Austin Reaves','Rui Hachimura','D Angelo Russell','Michael Porter Jr.','Aaron Gordon','Nikola Vucevic','Coby White','Josh Giddey','Alex Caruso','Cade Cunningham','Jaden Ivey','Ausar Thompson','Evan Fournier','Brandon Miller','Miles Bridges','Terry Rozier','Tyler Herro','Ja Morant','CJ McCollum','Herbert Jones','Trey Murphy III','Keldon Johnson','Dejounte Murray','Jalen Williams','Cason Wallace','Dillon Brooks','Fred VanVleet','Jabari Smith Jr.','Amen Thompson','Reed Sheppard','Cooper Flagg','Klay Thompson','Kevin Garnett','Kobe Bryant','Michael Jordan'];
+const nbaPlayerNames=['Ja Morant','LeBron James','Ben Wallace','Kevin Durant','Paul George','Shai Gilgeous-Alexander'];
 const nbaGrid=document.getElementById('nbaPlayerGrid'),nbaCount=document.getElementById('nbaPlayerCount'),moreNba=document.getElementById('moreNbaPlayers'),allNba=document.getElementById('allNbaPlayers');
-const uniqueNba=[...new Set(nbaPlayerNames)].filter(n=>n!=='Ja Morant');
-const nbaPool=uniqueNba.sort(()=>Math.random()-.5);let shownNba=0;
+let shownNba=0;
 function addNbaCard(name,favorite=false){
  const card=document.createElement('a');card.className='nba-player-card'+(favorite?' favorite':'');card.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(name.replaceAll(' ','_'));card.target='_blank';card.rel='noopener noreferrer';
  const fallback=document.createElement('div');fallback.className='artist-fallback';fallback.textContent=name.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
@@ -108,8 +106,7 @@ function addNbaCard(name,favorite=false){
  nbaGrid.append(card);
  setWikiImage(img,name,fallback,'nba');
 }
-function showNbaPlayers(amount){const next=nbaPool.splice(0,amount);next.forEach(n=>addNbaCard(n));shownNba+=next.length;nbaCount.textContent='SHOWING '+(shownNba+1)+' / 100';moreNba.hidden=nbaPool.length===0;allNba.hidden=nbaPool.length===0;if(!nbaPool.length)nbaCount.textContent='ALL '+(shownNba+1)+' PLAYERS SHOWN'}
-addNbaCard('Ja Morant',true);showNbaPlayers(5);moreNba.addEventListener('click',()=>showNbaPlayers(6));allNba.addEventListener('click',()=>showNbaPlayers(nbaPool.length));
+nbaPlayerNames.forEach((name,index)=>addNbaCard(name,index===0));shownNba=nbaPlayerNames.length;nbaCount.textContent='6 SELECTED PLAYERS';moreNba.hidden=true;allNba.hidden=true;
 
 
 
