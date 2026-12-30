@@ -124,5 +124,10 @@ addNbaCard('Ja Morant',true);showNbaPlayers(5);moreNba.addEventListener('click',
 
 
 
+document.querySelectorAll('img[data-wiki-title]').forEach(img=>{
+ const fallback=document.createElement('div');fallback.className='image-fallback';fallback.textContent=img.dataset.wikiTitle.toUpperCase();img.parentElement.insertBefore(fallback,img);
+ setWikiImage(img,img.dataset.wikiTitle,fallback,'artist');
+});
+
 const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];if('IntersectionObserver'in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>spy.observe(s))}
 </script></body></html>
