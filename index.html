@@ -56,5 +56,6 @@ function addArtistCard(name){
 }
 function showArtists(amount){const next=artistPool.splice(0,amount);next.forEach(addArtistCard);shownArtists+=next.length;artistCount.textContent='SHOWING '+shownArtists+' / 100';moreArtists.hidden=artistPool.length===0;allArtists.hidden=artistPool.length===0;if(!artistPool.length)artistCount.textContent='ALL '+shownArtists+' ARTISTS SHOWN';}
 showArtists(6);moreArtists.addEventListener('click',()=>showArtists(6));allArtists.addEventListener('click',()=>showArtists(artistPool.length));
-\nconst sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];if('IntersectionObserver'in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>spy.observe(s))}
+
+const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];if('IntersectionObserver'in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>spy.observe(s))}
 </script></body></html>
