@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 </main><footer><span>© 2026 HUANG YOU-HSUAN</span><span>ONLY WHAT I’M INTO.</span></footer></div>
 <script>
 
-const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)","KD":"Kevin Durant","SGA":"Shai Gilgeous-Alexander"};
+const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)","KD":"Kevin Durant","SGA":"Shai Gilgeous-Alexander","Benjamin Camey Wallace":"Ben Wallace"};
 async function wikiThumbnail(title,kind='artist'){
  const article=wikiTitleAliases[title]||title;
  // Use only the lead image returned by the exact matching Wikipedia article.
@@ -94,7 +94,7 @@ function addArtistCard(name){
 rapperNames.forEach(addArtistCard);shownArtists=rapperNames.length;artistCount.textContent='6 SELECTED ARTISTS';moreArtists.hidden=true;allArtists.hidden=true;
 
 
-const nbaPlayerNames=['Ja Morant','LeBron James','Ben Wallace','Kevin Durant','Paul George','Shai Gilgeous-Alexander'];
+const nbaPlayerNames=['Ja Morant','LeBron James','Benjamin Camey Wallace','Kevin Durant','Paul George','Shai Gilgeous-Alexander'];
 const nbaGrid=document.getElementById('nbaPlayerGrid'),nbaCount=document.getElementById('nbaPlayerCount'),moreNba=document.getElementById('moreNbaPlayers'),allNba=document.getElementById('allNbaPlayers');
 let shownNba=0;
 function addNbaCard(name,favorite=false){
