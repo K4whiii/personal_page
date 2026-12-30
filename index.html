@@ -51,8 +51,12 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 </main><footer><span>© 2026 HUANG YOU-HSUAN</span><span>ONLY WHAT I’M INTO.</span></footer></div>
 <script>
 
-const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)","KD":"Kevin Durant","SGA":"Shai Gilgeous-Alexander","Benjamin Camey Wallace":"Ben Wallace"};
+const wikiTitleAliases={"D Angelo Russell":"D'Angelo Russell","DeAaron Fox":"De'Aaron Fox","A$AP Ferg":"ASAP Ferg","A$AP Rocky":"ASAP Rocky","The Notorious B.I.G.":"The Notorious B.I.G.","2Pac":"Tupac Shakur","Lone":"Destroy Lonely","Drake":"Drake (musician)","Future":"Future (rapper)","Dave":"Dave (rapper)","Fredo":"Fredo (rapper)","Offset":"Offset (rapper)","Takeoff":"Takeoff (rapper)","KD":"Kevin Durant","SGA":"Shai Gilgeous-Alexander","Benjamin Camey Wallace":"Ben Wallace (basketball)"};
 async function wikiThumbnail(title,kind='artist'){
+ const curatedImages={
+  'Benjamin Camey Wallace':'https://commons.wikimedia.org/wiki/Special:FilePath/BenWallaceCavs.jpg'
+ };
+ if(curatedImages[title])return curatedImages[title];
  const article=wikiTitleAliases[title]||title;
  // Use only the lead image returned by the exact matching Wikipedia article.
  // Avoid Wikidata P18: it can point to unrelated artwork or non-portrait files.
